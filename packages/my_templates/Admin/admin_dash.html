@@ -1,207 +1,380 @@
-{%include 'Admin/nav.html'%}  
-
-      <div>
-        <h1>
-            {% with messages = get_flashed_messages(with_categories=True) %}
-              {% if messages %}
-                {% for category, message in messages %}
-                  <p style='border:5px solid' class="alert alert-{{ category }}">{{ message }}</p>
-                {% endfor %}
-              {% endif %}
-            {% endwith %}
-          </h1>
-          </h1>
-         
-      </div>
-      <style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f8f9fa;
+            background-color: #f5f5f5;
         }
-        .sidebar {
-            height: 100vh;
-            background-color: #343a40;
-            color: white;
-            padding-top: 1rem;
+        
+        .admin-dashboard {
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
         }
-        .sidebar a {
-            color: white;
-            text-decoration: none;
-            display: block;
-            padding: 0.75rem 1rem;
+        
+        .admin-dashboard h2 {
+            margin-bottom: 20px;
         }
-        .sidebar a:hover, .sidebar .active {
-            background-color:rgba(0, 255, 0, 0.146);
-            border-radius: 0.375rem;
+        
+        .tab-content {
+            padding: 20px;
         }
-        .content {
-            padding: 2rem;
+        
+        .tab-pane {
+            padding: 20px;
         }
-        .card {
-            border: none;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            border-radius: 1rem;
+        
+        .form-group {
+            margin-bottom: 20px;
         }
-        .navbar {
-            
-            background-color: white;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        
+        .table-responsive {
+            overflow-x: auto;
         }
-       
     </style>
 </head>
 <body>
-    <div class="container-fluid">
-
-        <div class="row">
-            <!-- Sidebar -->
-            <nav class="col-md-2 d-none d-md-block sidebar">
-                <div class="position-sticky">
-                    <h4 class="text-center">Admin</h4>
-                    <a href="#" class="active">Dashboard</a>
-                    <a href="{{url_for('admin_view_users')}}">Users</a>
-                    <a href="{{url_for('admin_view_artists')}}">Artists</a>
-                    <a href="{{url_for('admin_songs')}}">Songs</a>
-                    <a href="{{url_for('admin_view_scorers')}}">Scorers</a>
-                    <a href="{{url_for('instruments')}}">Instruments</a>
-                    <a href="{{url_for('admin_requests')}}">Requests</a>
-                    <a href="/admin/logout/">Logout</a>
-                </div>
-            </nav>
-            <!-- Main Content -->
-            <main class="col-md-10 ms-sm-auto col-lg-10 px-md-4 ">
-                <!-- Navbar -->
-                <nav class="navbar navbar-expand-lg navbar-light bg-light  mb-4">
-                    <div class="container-fluid text-primary">
-                        <span class="navbar-brand">Dashboard</span>
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-                        <div class="collapse  navbar-collapse justify-content-end" id="navbarNav">
-                            <ul class="navbar-nav ">
-                                <li class="nav-item ">
-                                    <h4><a class="   text-primary" href="{{url_for('admin_songs')}}">Add Songs</a></h4>
-                                </li> 
-                              
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
-                <!-- Dashboard Content -->
-                <div class="content">
-                    <h1 class="mt-4">Admin Dashboard - {{admin.username}}</h1>
-                    <div class="row g-4 mt-3">
-
-                        <!-- total Users -->
-                        <div class="col-md-4 mt-4">
-
-                            <div class="card p-3 text-white bg-primary">
-                                <h3>{{ users_count }} Users</h3>
-                            
-                            </div>
-                        </div>
-
-                        <!-- total artists -->
-                        <div class="col-md-4">
-                            <div class="card p-3 text-white bg-success">
-                                <h3>{{ artists_count }} Artists</h3>
-                               
-                            </div>
-                        </div>
-
-                        <!-- total songs -->
-                        <div class="col-md-4">
-                            <div class="card p-3 text-white bg-warning">
-                                <h3>{{ songs_count }} Songs</h3>
-                               
-                            </div>
-                        </div>
+    {% include 'User/nav.html' %}
 
 
-                        <!-- total scorers -->
-                        <div class="col-md-4">
-                            <div class="card p-3 text-white bg-danger">
-                                <h3>{{ scorers_count }} Scorers</h3>
-                                
-                            </div>
-                        </div>
 
-                        <!-- total instruments -->
-                        <div class="col-md-4">
-                            <div class="card p-3 text-white bg-warning">
-                                <h3>{{ instruments }} Instruments</h3>
-                                
-                            </div>
-                        </div>
+<div class="admin-dashboard container-fluid ">
+    <h2 class="text-center mt-3">
+        <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+    </h2>
+  </div>
 
-                        <!-- total requests -->
-                        <div class="col-md-4">
-                            <div class="card p-3 text-white bg-info">
-                                <h3>{{ requests}} Requests</h3>
-                                
-                            </div>
-                        </div>
-                    </div>
-                    <br>
-                    
-                  
-                                    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
-                  <script src="js/scripts.js"></script>
-                  
-              </body>
-          </html>
-          
-            
      
-      
-      {%include 'Admin/footer.html'%}  
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{% if category == 'success' %}success bg-success text-white{% elif category == 'error' %}danger bg-danger text-white{% elif category == 'warning' %}warning bg-warning{% elif category == 'info' %}info bg-info text-white{% endif %} alert-dismissible fade show shadow-lg border-0" role="alert">
+                <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'error' %}times-circle{% elif category == 'warning' %}exclamation-triangle{% elif category == 'info' %}info-circle{% endif %} mr-2"></i>
+                {{ message }}
+                <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close" onclick="this.parentNode.remove()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+         
+  <div class="tab-content">
+<div class="tab-pane active" id="songs">
+    <div class="card ">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">
+                <i class="fas fa-plus"></i> Add Song
+            </h3>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="" enctype="multipart/form-data">
+                {{ song_form.hidden_tag() }}
+                <div class="form-group">
+                    {{ song_form.title.label }} <i class="fas fa-heading"></i>
+                    {{ song_form.title(class="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ song_form.artist.label }} <i class="fas fa-user"></i>
+                    {{ song_form.artist(class="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ song_form.album.label }} <i class="fas fa-compact-disc"></i>
+                    {{ song_form.album(class="form-control-file") }}
+                </div>
+                <div class="form-group">
+                    {{ song_form.genre.label }} <i class="fas fa-tags"></i>
+                    {{ song_form.genre(class="form-control") }}
+                </div>
+                <div class="form-group">
+                    {{ song_form.stream_url.label }} <i class="fas fa-link"></i>
+                    {{ song_form.stream_url(class="form-control") }}
+                </div>
+                {{ song_form.submit_song(class="btn btn-primary") }}
+            </form>
+        </div>
+    </div>
+    <div class="card mt-4">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">
+                <i class="fas fa-list"></i> Song List
+            </h3>
+        </div>
+        <div class="card-body">
+         
+                 <div class="table-responsive">
+    <table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Artist</th>
+            <th>Album</th>
+            <th>Genre</th>
+            <th>Stream URL</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for song in songs %}
+        <tr>
+            <td>{{ song.title }}</td>
+            <td>{{ song.artist }}</td>
+            <td>
+                {% if song.album %}
+                <img src="{{ url_for('static', filename='images/' + song.album) }}" alt="Album Art" width="50">
+                {% else %}
+                No Album Art
+                {% endif %}
+            </td>
+            <td>{{ song.genre }}</td>
+            <td><a href="{{ song.stream_url }}" target="_blank">Stream</a></td>
+            <td>
+                <button type="button" class="btn btn-info" data-toggle="modal" data-target="#viewSongModal{{ song.id }}">View</button>
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editSongModal{{ song.id }}">Edit</button>
+                <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteSongModal{{ song.id }}">Delete</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 
-</body>
-<script src="/static/jquery-3.7.1.min.js"></script>
-<script src="/static/bootstrap/js/bootstrap.bundle.js"></script>
+<!-- View Song Modal -->
+{% for song in songs %}
+<div class="modal fade" id="viewSongModal{{ song.id }}" tabindex="-1" role="dialog" aria-labelledby="viewSongModalLabel{{ song.id }}" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewSongModalLabel{{ song.id }}">Song Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Title:</strong> {{ song.title }}</p>
+                <p><strong>Artist:</strong> {{ song.artist }}</p>
+                <p><strong>Album:</strong> {{ song.album }}</p>
+                <p><strong>Genre:</strong> {{ song.genre }}</p>
+                <p><strong>Stream URL:</strong> <a href="{{ song.stream_url }}" target="_blank">Stream</a></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
 
-<script>
-  $(document).ready(function(){
-    $('#sub').click(function(){
-      var user=$('#user').val()
-      if(user==''){
-alert('Please enter a song or an artist')
-event.preventDefault()
-    }else if(user=$('#user').val())
-   alert(user +' not found')
-    })
-    $('.user').click(function(){
-      var user=$('.users').val()
-      if(user==''){
-alert('Please fill all fields')
-event.preventDefault()
-    }
-    })
-    $('#existinguser').click(function(){
-        $('#new').hide()
-        $('#scorers').hide()
-        $('#existing').fadeToggle()
-    })
-    $('#newuser').click(function(){
-        $('#existing').hide()
-        $('#scorers').hide()
-        $('#new').fadeToggle()
-    })
-    $('#professional').click(function(){
-        $('#new').hide()
-        $('#existing').hide()
-        $('#scorers').fadeToggle()
-    })
-    $('#dash').click(function(){
-      alert('Login,sign up or register')
-        event.preventDefault()
-      
-      
-    })
-  })
 
-</script>
-    
+<!-- Edit Song Modal -->
+{% for song in songs %}
+<div class="modal fade" id="editSongModal{{ song.id }}" tabindex="-1" role="dialog" aria-labelledby="editSongModalLabel{{ song.id }}" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSongModalLabel{{ song.id }}">Edit Song</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form method="POST" action="{{ url_for('admin_edit_song', song_id=song.id) }}" enctype="multipart/form-data">
+                {{ song_form.hidden_tag() }}
+                <div class="modal-body">
+                    <div class="form-group">
+                        {{ song_form.title.label }}
+                        {{ song_form.title(class="form-control", value=song.title) }}
+                    </div>
+                    <div class="form-group">
+                        {{ song_form.artist.label }}
+                        {{ song_form.artist(class="form-control", value=song.artist) }}
+                    </div>
+                    <div class="form-group">
+                        {{ song_form.album.label }}
+                        {{ song_form.album(class="form-control-file") }}
+                    </div>
+                    <div class="form-group">
+                        {{ song_form.genre.label }}
+                        {{ song_form.genre(class="form-control", value=song.genre) }}
+                    </div>
+                    <div class="form-group">
+                        {{ song_form.stream_url.label }}
+                        {{ song_form.stream_url(class="form-control", value=song.stream_url) }}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- Delete Song Modal -->
+{% for song in songs %}
+<div class="modal fade" id="deleteSongModal{{ song.id }}" tabindex="-1" role="dialog" aria-labelledby="deleteSongModalLabel{{ song.id }}" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteSongModalLabel{{ song.id }}">Delete Song</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the song "{{ song.title }}" by {{ song.artist }}?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <a href="{{ url_for('admin_delete_song', song_id=song.id) }}" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+            </div>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
   
 
+           <div class="tab-pane" id="merchandise">
+    <h3 class="text-center mb-4"><i class="fas fa-plus"></i> Add Merchandise</h3>
+    <form method="POST" action="" enctype="multipart/form-data">
+        {{ merchandise_form.hidden_tag() }}
+        <div class="form-group">
+            {{ merchandise_form.name.label }} <i class="fas fa-heading"></i>
+            {{ merchandise_form.name(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ merchandise_form.price.label }} <i class="fas fa-dollar-sign"></i>
+            {{ merchandise_form.price(class="form-control") }}
+        </div>
+        <div class="form-group">
+            {{ merchandise_form.image.label }} <i class="fas fa-image"></i>
+            {{ merchandise_form.image(class="form-control-file") }}
+        </div>
+        {{ merchandise_form.submit_merchandise(class="btn btn-primary") }}
+    </form>
+    <hr>
+     <div class="card mt-4">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0">
+                <i class="fas fa-list"></i> Merchandise List
+            </h3>
+        </div>
+  <table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in merchandise %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.price }}</td>
+                <td>{{ item.stock }}</td>
+                <td><img src="{{ url_for('static', filename='images/' + item.image) }}" 
+                    alt="Merchandise Image" width="50"></td>
+                <td>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#viewMerchandiseModal{{ item.id }}">View</button>
+                    <button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#editMerchandiseModal{{ item.id }}">Edit</button>
+                    <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteMerchandiseModal{{ item.id }}">Delete</button>
+
+                    <!-- View Modal -->
+                    <div class="modal fade" id="viewMerchandiseModal{{ item.id }}" tabindex="-1" role="dialog" aria-labelledby="viewMerchandiseModalLabel{{ item.id }}" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="viewMerchandiseModalLabel{{ item.id }}">{{ item.name }}</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <p>Price: {{ item.price }}</p>
+                                    <p>Stock: {{ item.stock }}</p>
+                                    <img src="{{ url_for('static', filename='images/' + item.image) }}" alt="Merchandise Image" class="img-fluid">
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+   <!-- Edit Modal -->
+    <div class="modal fade" id="editMerchandiseModal{{ item.id }}" tabindex="-1" role="dialog" aria-labelledby="editMerchandiseModalLabel{{ item.id }}" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editMerchandiseModalLabel{{ item.id }}">Edit {{ item.name }}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form action="{{ url_for('edit_merchandise', merchandise_id=item.id) }}" method="post" enctype="multipart/form-data">
+                    {{ merchandise_form.hidden_tag() }}
+                    {{ merchandise_form.name.label }} {{ merchandise_form.name(value=item.name) }}
+                    {{ merchandise_form.price.label }} {{ merchandise_form.price(value=item.price) }}
+                    {{ merchandise_form.image.label }} {{ merchandise_form.image() }}
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+<!-- Delete Modal -->
+<div class="modal fade" id="deleteMerchandiseModal{{ item.id }}" tabindex="-1" role="dialog" aria-labelledby="deleteMerchandiseModalLabel{{ item.id }}" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteMerchandiseModalLabel{{ item.id }}">Delete {{ item.name }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete {{ item.name }}?
+            </div>
+            <div class="modal-footer">
+                <a href="{{ url_for('delete_merchandise', merchandise_id=item.id) }}" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this merchandise?')">Delete</a>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</div>
+        </div>
+
+    
+    
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
 </html>

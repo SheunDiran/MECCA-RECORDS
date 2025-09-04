@@ -1,14 +1,56 @@
-{%extends 'User/base_layout.html'%} 
-{%block content%}
-<div class="container pt-3 ">
-    <div class="row">
-        <div class="col-md-12" >
-        <h1 class="text-center text-primary ">OOPS! PAGE NOT FOUND </h1>
-        <p class="text-center text-primary">Please go back to the homepage and explore others!</p>
-<form action="/index/">
-    <button class="btn btn-primary">Home</button>
-</form>
+
+{% include 'User/nav.html' %}
+
+<div class="container pt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8  mt-4 text-center">
+      <div class="music-note-animation">
+        <i class="fas fa-music fa-5x text-primary"></i>
+        <i class="fas fa-music fa-5x text-secondary" style="transform: rotate(45deg);"></i>
+        <i class="fas fa-music fa-5x text-success" style="transform: rotate(90deg);"></i>
+      </div>
+      <h1 class="display-1 text-dark">404</h1>
+      <h2 class="text-secondary">Oops! Page Not Found</h2>
+      <p class="lead text-muted">The page you're looking for doesn't exist or has been moved.</p>
+      <div class="mt-4">
+        <form action="/index/">
+          <button class="btn btn-dark btn-lg mb-3">MECCA RECORDS</button>
+        </form>
+      </div>
+     
+      
+    </div>
+  </div>
 </div>
-</div>
-</div>
-{%endblock content%}
+
+{% include 'User/footer.html' %}
+
+<style>
+  .music-note-animation {
+    animation: music-note-animation 5s infinite;
+  }
+
+  @keyframes music-note-animation {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .vinyl-record {
+    position: relative;
+  }
+
+  .record-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+</style>

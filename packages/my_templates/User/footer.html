@@ -1,0 +1,51 @@
+<section id="stay-connected" class="py-5 bg-dark text-white">
+    <div class="container">
+        <h2 class="text-center mb-4">Stay Connected</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <h5>Sign up for our newsletter</h5>
+                <p>Get the latest news, releases, and events straight to your inbox.</p>
+                <form action="/subscribe/" method="POST">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                   <div class="row">
+                        <div class="col-md-8">
+                            <input type="email" class="form-control" placeholder="Enter your email address" name="email" required>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            </div>
+    </div>
+</section>
+<footer class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5>About Us</h5>
+                <p>Mecca Records is a record label dedicated to discovering and promoting new talent.</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled"> <li><a href="{{ url_for('hom') }}" class="text-white text-decoration-none">Home</a></li>
+                    <li><a href="{{ url_for('product') }}" class="text-white text-decoration-none">
+                      Our Products</a></li>
+                    <li><a href="{{ url_for('index') }}" class="text-white text-decoration-none">Music</a></li>
+                    <li><a href="{{ url_for('about') }}" class="text-white text-decoration-none">About</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>Contact Us</h5>
+                <p>Email: <a href="mailto:info@meccarecords.com" class="text-white text-decoration-none">info@meccarecords.com</a></p>
+                <p>Phone: +234 800-MECCA-REC</p> </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <p>&copy; 2025 Mecca Records. All rights reserved.</p> </div>
+        </div>
+    </div>
+</footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">

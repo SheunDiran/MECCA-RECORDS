@@ -1,11 +1,23 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField,EmailField,TextAreaField
-from wtforms.validators import DataRequired,Email
-from flask_wtf.file import FileField,FileRequired,FileAllowed
+from flask_wtf.file import FileField, FileRequired, FileAllowed
+from wtforms import StringField, DecimalField, SubmitField, EmailField, PasswordField, FloatField
+from wtforms.validators import DataRequired
+
+class SongForm(FlaskForm):
+    title = StringField('Title', validators=[DataRequired()])
+    artist = StringField('Artist', validators=[DataRequired()])
+    genre = StringField('Genre')  # You might need this too
+    stream_url = StringField('Stream URL', validators=[DataRequired()])
+    album = FileField('Image', validators=[FileRequired(), FileAllowed(['jpg', 'png', 'jpeg'], 'Only images are allowed')])
+    submit_song = SubmitField('Add Song')
+
 
 class DpForm(FlaskForm):
-    photo=FileField(validators=[FileRequired(),FileAllowed(['jpg','png','jpeg'],'ONLY IMAGES ARE ALLOWED')])
-    uploadbtn=SubmitField('Upload Picture')
+    name = StringField('Name', validators=[DataRequired()])
+    price = FloatField('Price', validators=[DataRequired()])
+    image = FileField('Image', validators=[FileRequired(), FileAllowed(['jpg', 'png', 'jpeg'])])
+    submit_merchandise = SubmitField('Add Merchandise')
+
 
 
 class AdminLogin(FlaskForm):
@@ -17,16 +29,4 @@ class AdminLogin(FlaskForm):
         csrf = True
 csrf_time_limit = 360
 
-
-class SongForm(FlaskForm):
-    artist = StringField('Artist Name')
-    song_title = StringField('Song Title', validators=[DataRequired('Please song title is required')])
-    song_lyrics = TextAreaField('Song Lyrics', validators=[DataRequired("Please song lyrics is required")])
-    solfa_notation = TextAreaField('Solfa Notation')
-    submit = SubmitField('Save Changes')
-
-
-
-
-      
 

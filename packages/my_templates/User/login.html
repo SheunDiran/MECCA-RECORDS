@@ -1,0 +1,85 @@
+
+{% include 'User/nav.html' %}
+
+<div style="height: 80px;"></div>
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+{% endwith %}
+  
+<!-- Login/Signup Section -->
+<section id="login-signup" class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card login-card">
+                    <div class="card-body">
+                        <h2 class="text-center mb-4">Login</h2>
+                        <form id="login-form" action="/login/" method="post">
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <div class="form-group mb-3">
+                                <input type="text" name="username" class="form-control" placeholder="Username">
+                            </div>
+                            <div class="form-group mb-3">
+                                <input type="password" name="password" class="form-control" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-dark w-100 mb-3">Login</button>
+                        </form>
+                       
+            <div class="d-flex align-items-center justify-content-center mt-3 mb-3">
+              <hr class="w-50 border border-2 border-secondary">
+              <span class="mx-2 fs-5">OR</span>
+              <hr class="w-50 border border-2 border-secondary">
+            </div>
+          <a href="{{ url_for('login_spotify') }}" class="btn btn-light w-100 border rounded-pill shadow-sm d-flex align-items-center justify-content-center gap-2 mb-3">
+    <i class="fab fa-spotify fa-lg" style="color: #1DB954;"></i> Login with Spotify
+</a>
+             <p class="text-center mt-3">Don't have an account? <a href="#" id="show-signup-form">Sign up</a></p>
+                    </div>
+                </div>
+       <div class="card signup-card d-none">
+                    <div class="card-body">
+                        <h2 class="text-center mb-4">Sign up</h2>
+                        <form id="signup-form" action="/signup/" method="post">
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <div class="form-group mb-3">
+                                <input type="text" name="username" class="form-control" placeholder="Username">
+                            </div>
+                            <div class="form-group mb-3">
+                                <input type="email" name="email" class="form-control" placeholder="Email Address">
+                            </div>
+                            <div class="form-group mb-3">
+                                <input type="password" name="password" class="form-control" placeholder="Password">
+                            </div>
+                            <div class="form-group mb-3">
+                                <input type="password" name="confirm_password" class="form-control" placeholder="Confirm Password">
+                            </div>
+                            <button type="submit" class="btn btn-dark w-100 mb-3">Sign up</button>
+                        </form>
+                        <p class="text-center mt-3">Already have an account? <a href="#" id="show-login-form">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include 'User/footer.html' %}
+<script>
+  document.getElementById('show-signup-form').addEventListener('click', function() {
+    document.querySelector('.login-card').classList.add('d-none');
+    document.querySelector('.signup-card').classList.remove('d-none');
+});
+
+document.getElementById('show-login-form').addEventListener('click', function() {
+    document.querySelector('.signup-card').classList.add('d-none');
+    document.querySelector('.login-card').classList.remove('d-none');
+});
+</script>
+

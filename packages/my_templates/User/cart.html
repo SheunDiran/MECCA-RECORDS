@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart | Mecca Records</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .cart-container {
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+        .cart-title {
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 2.5rem;
+        }
+        .cart-item {
+            background-color: #ffffff;
+            padding: 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease-in-out;
+        }
+        .cart-item:hover {
+            transform: translateY(-5px);
+        }
+        .cart-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+        .item-details {
+            flex-grow: 1;
+            margin-left: 20px;
+        }
+        .item-details h5 {
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        .item-details p {
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        .item-price {
+            font-weight: 700;
+            color: #007bff;
+            font-size: 1.15rem;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            font-size: 18px;
+            border: none;
+            border-radius: 7px;
+            background-color: #007bff;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.2s ease;
+        }
+        .quantity-btn:hover {
+            background-color: #0056b3;
+        }
+        .toast-container {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 9999;
+}
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            font-size: 1.1rem;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            padding: 5px 0;
+            margin: 0 10px;
+           
+        }
+
+        /* Hide arrows for Chrome, Safari, Edge, Opera */
+        .quantity-input::-webkit-outer-spin-button,
+        .quantity-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .total-price-item {
+            font-weight: 700;
+            color: #28a745;
+            font-size: 1.2rem;
+            margin-left: auto;
+            text-align: right;
+            min-width: 120px;
+        }
+        .cart-summary {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+        }
+        .cart-summary h4 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        .summary-row .label {
+            color: #555;
+        }
+        .summary-row .value {
+            font-weight: 600;
+            color: #333;
+        }
+        .summary-total {
+            border-top: 1px dashed #ddd;
+            padding-top: 15px;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #28a745;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 10px;
+            margin-top: 30px;
+            background-color: #28a745;
+            border-color: #28a745;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .checkout-btn:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+        .empty-cart-message {
+            text-align: center;
+            padding: 50px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            color: #555;
+            font-size: 1.2rem;
+        }
+        .empty-cart-message a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .empty-cart-message a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    {% include 'User/nav.html' %}
+    <div class="container cart-container">
+        <h1 class="cart-title"><i class="fas fa-shopping-cart me-3"></i>Your Shopping Cart</h1>
+
+<div aria-live="polite" aria-atomic="true" style="position: fixed; top: 10px; right: 10px; z-index: 9999;">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="toast-header bg-success text-white">
+                        <strong class="me-auto">Notification</strong>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                    <div class="toast-body">
+                        {{ message }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>       {% if cart_items %} {# Check if cart_items list is not empty #}
+            <div class="row">
+                <div class="col-lg-8">
+                  {% for item in cart_items %}
+  <div class="cart-item d-flex align-items-center" data-cart-item-id="{{ item.id }}" data-merchandise-id="{{ item.merchandise.id }}" data-item-price="{{ item.merchandise.price }}">
+    <img src="{{ url_for('static', filename='images/' + item.merchandise.image) }}" alt="{{ item.merchandise.name }}">
+    <div class="item-details">
+    
+      <p><strong>Description:</strong> {{ item.merchandise.description if item.merchandise.description else 'N/A' }}</p>
+      <p class="item-price">Price: ₦{{ "{:,.2f}".format(item.merchandise.price) }}</p>
+        <h5>{{ item.merchandise.name }} <a href="{{ url_for('remove_from_cart', merchandise_id=item.merchandise_id) }}" class="text-dark ms-3 btn btn-sm btn-danger ms-3">Remove</a></h5>
+    </div>
+    <div class="d-flex flex-column align-items-end ms-auto">
+      <div class="quantity-controls mb-3">
+        <label for="size-{{ item.merchandise.id }}" class="me-2 text-muted">Size:</label>
+        <select name="size" id="size-{{ item.merchandise.id }}" class="form-select quantity-input me-3" style="width: auto;">
+          <option value="S" {% if item.size == 'S' %}selected{% endif %}>S</option>
+          <option value="M" {% if item.size == 'M' %}selected{% endif %}>M</option>
+          <option value="L" {% if item.size == 'L' %}selected{% endif %}>L</option>
+          <option value="XL" {% if item.size == 'XL' %}selected{% endif %}>XL</option>
+        </select>
+        <button type="button" class="quantity-btn" onclick="decreaseQuantity({{ item.merchandise.id }})">-</button>
+        <input type="number" name="quantity" id="quantity-{{ item.merchandise.id }}" value="{{ item.quantity }}" class="form-control quantity-input" min="0" data-original-quantity="{{ item.quantity }}">
+        <button type="button" class="quantity-btn" onclick="increaseQuantity({{ item.merchandise.id }})">+</button>
+      </div>
+      <p class="total-price-item">Subtotal: ₦<span>{{ "{:,.2f}".format(item.merchandise.price * item.quantity) }}</span></p>
+    </div>
+  </div>
+
+
+
+                    {% endfor %}
+                </div>
+                <div class="col-lg-4">
+                    <div class="cart-summary">
+                        <h4>Order Summary</h4>
+                        <div class="summary-row">
+                            <span class="label">Items Total:</span>
+                            <span class="value">₦<span id="items-total">{{ "{:,.2f}".format(cart_total_price) }}</span></span>
+                        </div>
+                       
+                        <div class="summary-row summary-total">
+                            <span class="label">Total:</span>
+                            <span class="value">₦<span id="grand-total">{{ "{:,.2f}".format(cart_total_price) }}</span></span>
+                        </div>
+                        <a href="{{ url_for('checkout') }}" class="btn btn-success checkout-btn">
+                            <i class="fas fa-credit-card me-2"></i> Proceed to Checkout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-cart-message">
+                <p>Your cart is currently empty. Discover amazing music and merchandise now!</p>
+                <a href="{{ url_for('product') }}" class="btn btn-dark text-light mt-3">
+                    <i class="fas fa-box me-2"></i>Browse Our Collection</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Function to format currency in NGN
+        function formatCurrency(amount) {
+            if (typeof amount !== 'number' || isNaN(amount)) {
+                amount = 0;
+            }
+            return amount.toLocaleString('en-NG', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        // This function would ideally send an AJAX request to your server
+        // to update the cart quantity and re-fetch accurate totals.
+        function updateCartItem(merchandiseId, newQuantity, newSize = null) {
+            // Find the specific cart item div using the merchandise ID
+            const itemElement = document.querySelector(`.cart-item[data-merchandise-id="${merchandiseId}"]`);
+            if (!itemElement) {
+                console.error(`Cart item element not found for merchandise ID: ${merchandiseId}`);
+                return;
+            }
+
+            const quantityInput = itemElement.querySelector(`#quantity-${merchandiseId}`);
+            const sizeSelect = itemElement.querySelector(`#size-${merchandiseId}`);
+            const itemPrice = parseFloat(itemElement.dataset.itemPrice); // Get price from data attribute
+
+            // Optimistic UI update (update immediately for responsiveness)
+            quantityInput.value = newQuantity;
+            itemElement.querySelector('.total-price-item span').textContent = formatCurrency(itemPrice * newQuantity);
+            updateCartSummary(); // Recalculate and update the overall summary
+
+          
+        }
+
+        function increaseQuantity(merchandiseId) {
+            const quantityInput = document.getElementById('quantity-' + merchandiseId);
+            const currentQuantity = parseInt(quantityInput.value);
+            quantityInput.dataset.originalQuantity = currentQuantity; // Store original for potential revert
+            updateCartItem(merchandiseId, currentQuantity + 1);
+        }
+
+        function decreaseQuantity(merchandiseId) {
+            const quantityInput = document.getElementById('quantity-' + merchandiseId);
+            const currentQuantity = parseInt(quantityInput.value);
+            if (currentQuantity > 0) { // Allow decreasing to 0 for removal
+                quantityInput.dataset.originalQuantity = currentQuantity; // Store original for potential revert
+                updateCartItem(merchandiseId, currentQuantity - 1);
+            }
+        }
+
+function updateCartSummary() {
+    let itemsTotal = 0;
+    document.querySelectorAll('.cart-item').forEach(itemElement => {
+        const itemPrice = parseFloat(itemElement.dataset.itemPrice);
+        const quantity = parseInt(itemElement.querySelector('input[name="quantity"]').value);
+        if (!isNaN(itemPrice) && !isNaN(quantity)) {
+            itemsTotal += (itemPrice * quantity);
+        } else {
+            console.warn("Invalid price or quantity found for an item. Price:", itemPrice, "Quantity:", quantity);
+        }
+    });
+    const shippingCost = 0; // This should be calculated dynamically by your backend
+    const grandTotal = itemsTotal + shippingCost;
+    document.getElementById('items-total').textContent = '₦' + formatCurrency(itemsTotal);
+    document.getElementById('shipping-cost').textContent = '₦' + formatCurrency(shippingCost);
+    document.getElementById('grand-total').textContent = '₦' + formatCurrency(grandTotal);
+}
+
+        // Optional: Add event listener for size change if you want to update cart immediately
+        document.querySelectorAll('select[id^="size-"]').forEach(selectElement => {
+            selectElement.addEventListener('change', function() {
+                const merchandiseId = this.closest('.cart-item').dataset.merchandiseId;
+                const currentQuantity = parseInt(document.getElementById(`quantity-${merchandiseId}`).value);
+                const newSize = this.value;
+                updateCartItem(merchandiseId, currentQuantity, newSize); // Pass current quantity and new size
+            });
+        });
+var toastElList = [].slice.call(document.querySelectorAll('.toast'))
+var toastList = toastElList.map(function (toastEl) {
+    return new bootstrap.Toast(toastEl, {
+        autohide: true,
+        delay: 3000
+    })
+})
+toastList.forEach(toast => toast.show())
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% include 'User/footer.html' %}

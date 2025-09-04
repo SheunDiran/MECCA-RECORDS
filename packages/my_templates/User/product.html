@@ -1,0 +1,63 @@
+
+{% include 'User/nav.html' %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4">🎵 Shocked? 🤯</h1>
+            <p class="lead">Music and products might seem like an unlikely duo, but think again! 🎶 Just like a perfectly crafted melody, our products are designed to bring harmony to your life.</p>
+            <p class="alert alert-dark">Let's jam to the beat of fashion,music, and lifestyle! 🕺️</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4">🕺️ The Beat of Fashion 👗</h1>
+            <p class="lead">Get ready to groove with our latest collection! From statement pieces to everyday essentials, our products are the perfect accompaniment to your unique style.</p>
+            <p>Browse our selection, find the perfect beat, and get shopping! 🛍️</p>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 bg-light">
+                <div class="card-body text-center">
+                    <i class="fas fa-truck fa-3x mb-3 text-primary"></i>
+                    <h5 class="card-title">🚀 Fast Shipping</h5>
+                    <p class="card-text">Get your products delivered right to your doorstep in no time!</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 bg-light">
+                <div class="card-body text-center">
+                    <i class="fas fa-lock fa-3x mb-3 text-success"></i>
+                    <h5 class="card-title">🔒 Secure Payment</h5>
+                    <p class="card-text">Shop with confidence! Our payment system is secure and reliable.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 bg-light">
+                <div class="card-body text-center">
+                    <i class="fas fa-headset fa-3x mb-3 text-info"></i>
+                    <h5 class="card-title">🤝 24/7 Support</h5>
+                    <p class="card-text">Our customer support team is always here to help you with any questions or concerns.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 mb-4">
+        <div class="col-md-12 text-center">
+            <h2>Ready to Explore Our Collection? 🎉</h2>
+            <a href="{{ url_for('view_product') }}" class="btn btn-dark btn-lg">View Products 🛍️</a>
+        </div>
+    </div>
+</div>
+
+       
+   
+
+
+{% include 'User/footer.html' %}

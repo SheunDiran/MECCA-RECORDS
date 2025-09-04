@@ -1,58 +1,654 @@
-{% extends 'User/base_layout.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Mecca Records</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f0f2f5; /* Light background for the whole page */
+        }
 
-{% block content %}
-  <!-- About us! -->
-  <div class="container-fluid">
-    <div class="row mt-2">
-      <div class="col-12 text-center mt-1">
-        <h1 class="text-primary animate__animated animate__fadeIn">ABOUT US!</h1>
-        <h3 class="px-md-5">DIRAN SOLFA,is a digital platform dedicated <br> to sharing SOLFA notations and promoting music. <br>We believe that accurate SOLFA <br> notations should be easily accesible to all, <br> and we are dedicated to making that a reality. </h3>
-      </div>
+        /* Padding for fixed navbar if present */
+        .navbar-spacer {
+            height: 80px; /* Adjust this value based on your navbar's height */
+        }
+
+        /* --- Header Section --- */
+        .about-header-content {
+            padding: 80px 20px; /* More vertical padding */
+            background-color: #ffffff; /* White background for header */
+            border-bottom: 1px solid #e9ecef; /* Subtle separator */
+            text-align: center;
+        }
+
+        .about-header-content h1 {
+            font-size: 3.5rem; /* Larger, more impactful heading */
+            font-weight: 700; /* Bolder */
+            color: #1a1a1a; /* Darker text for better readability */
+            margin-bottom: 30px; /* More space below the heading */
+            letter-spacing: -1px;
+        }
+
+        /* Styles for the feature container */
+        .about-header-features {
+            display: flex;
+            flex-wrap: wrap; /* Allows features to wrap on smaller screens */
+            justify-content: center; /* Center items when they wrap */
+            gap: 30px; /* Space between features */
+            max-width: 1200px; /* Max width to keep content contained */
+            margin: 0 auto; /* Center the features container */
+            margin-top: 40px; /* Space between H1 and features */
+        }
+
+        /* Styles for individual feature blocks */
+        .feature {
+            flex: 1; /* Allows features to grow/shrink */
+            min-width: 280px; /* Minimum width before wrapping */
+            max-width: 350px; /* Max width for consistency */
+            text-align: center;
+            padding: 35px 25px;
+            background-color: #f8f9fa; /* Lighter background for features in header */
+            border-radius: 15px; /* More rounded corners */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06); /* Softer, more prominent shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effects */
+        }
+
+        .feature:hover {
+            transform: translateY(-8px); /* Lift effect on hover */
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1); /* Enhanced shadow on hover */
+        }
+
+        .feature i {
+            color: #007bff; /* Primary blue color */
+            font-size: 4rem; /* Larger icon size */
+            margin-bottom: 25px; /* More space below icons */
+            transition: color 0.3s ease; /* Smooth color transition */
+        }
+
+        .feature:hover i {
+            color: #0056b3; /* Slightly darker blue on hover */
+        }
+
+        .feature h3 {
+            font-size: 1.9rem; /* Larger feature titles */
+            font-weight: 600; /* Semi-bold */
+            color: #343a40; /* Darker text */
+            margin-bottom: 15px; /* Space below title */
+        }
+
+        .feature p {
+            font-size: 1.05rem; /* Slightly larger paragraph text */
+            color: #6c757d; /* Muted grey for descriptions */
+            line-height: 1.6; /* Better line spacing for readability */
+        }
+
+        /* --- Main Content Sections --- */
+        .content-section {
+            padding: 80px 20px;
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: #ffffff; /* White background for content blocks */
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px; /* Space between sections */
+            text-align: justify;
+        }
+
+        .content-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative; /* For the underline effect */
+            padding-bottom: 15px;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #007bff; /* Accent color */
+            border-radius: 2px;
+        }
+
+        .content-section p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #495057;
+        }
+
+        .content-section ul {
+            list-style: none; /* Remove default bullet */
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+
+        .content-section ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #495057;
+        }
+
+        .content-section ul li::before {
+            content: "\f00c"; /* Font Awesome check icon */
+            font-family: "Font Awesome 6 Free"; /* Updated Font Awesome 6 */
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: #28a745; /* Green checkmark */
+            font-size: 1.1rem;
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .mission-vision-box {
+            flex: 1;
+            min-width: 300px;
+            max-width: 45%; /* Adjust for 2 columns */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            background-color: #e6f2ff; /* Light blue background */
+            text-align: center;
+        }
+
+        .mission-vision-box.vision {
+            background-color: #eafbe6; /* Light green background */
+        }
+
+        .mission-vision-box h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #007bff; /* Blue for mission */
+        }
+        .mission-vision-box.vision h3 {
+            color: #28a745; /* Green for vision */
+        }
+
+        .mission-vision-box p {
+            font-size: 1.05rem;
+            color: #495057;
+        }
+
+        /* Team Section */
+        .team-section {
+            text-align: center;
+        }
+
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            width: 280px; /* Fixed width for team member cards */
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #007bff;
+            margin-bottom: 20px;
+        }
+
+        .team-member h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #343a40;
+        }
+
+        .team-member p.role {
+            font-size: 0.95rem;
+            color: #007bff;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .team-member p.bio {
+            font-size: 0.9rem;
+            color: #6c757d;
+            line-height: 1.5;
+        }
+
+        /* Testimonials (blockquote) */
+        .blockquote {
+            border-left: 5px solid #007bff;
+            padding-left: 20px;
+            font-size: 1.1rem;
+            font-style: italic;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .blockquote-footer {
+            font-size: 0.95rem;
+            color: #666;
+            text-align: right; /* Align footer to the right */
+            display: block; /* Ensure it's on its own line */
+            margin-top: 10px;
+        }
+
+        /* Awards Section */
+        .awards-section {
+            background-color: #f9f9f9;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 40px; /* Space from previous section */
+        }
+
+        .award-card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%; /* Make cards same height */
+        }
+        .award-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .award-icon {
+            color: #007bff;
+            font-size: 3.5rem; /* Larger icons */
+            margin-bottom: 20px;
+        }
+
+        .award-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #343a40;
+        }
+
+        .award-card p {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* Culture Section */
+        .culture-section {
+            background-color: #f9f9f9;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-top: 40px; /* Space from previous section */
+            display: flex;
+            align-items: center; /* Vertically align content */
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+            gap: 30px; /* Space between image and text */
+        }
+
+        .culture-image {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            height: 350px; /* Consistent height */
+            object-fit: cover;
+            flex-basis: 48%; /* Roughly half width */
+            min-width: 300px; /* Prevent image from getting too small */
+        }
+        .culture-text {
+            flex-basis: 48%; /* Roughly half width */
+            min-width: 300px; /* Prevent text from getting too small */
+        }
+        .culture-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #495057;
+            text-align: left;
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #007bff; /* Primary blue background */
+            color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            max-width: 960px;
+            margin: 40px auto;
+        }
+
+        .cta-section h2 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .cta-section .btn {
+            font-size: 1.2rem;
+            padding: 15px 35px;
+            border-radius: 8px;
+            background-color: #28a745; /* Green button */
+            border-color: #28a745;
+            color: #fff;
+            font-weight: 600;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .cta-section .btn:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .content-section {
+                padding: 60px 20px;
+            }
+            .content-section h2 {
+                font-size: 2rem;
+            }
+            .content-section p, .content-section ul li {
+                font-size: 1rem;
+            }
+            .about-header-content h1 {
+                font-size: 3rem;
+            }
+            .feature i {
+                font-size: 3.5rem;
+            }
+            .feature h3 {
+                font-size: 1.7rem;
+            }
+            .mission-vision-box {
+                max-width: 100%; /* Stack on smaller screens */
+            }
+            .culture-image, .culture-text {
+                flex-basis: 100%; /* Stack on smaller screens */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-header-content h1 {
+                font-size: 2.5rem;
+            }
+            .about-header-features {
+                flex-direction: column;
+                align-items: center;
+            }
+            .feature {
+                width: 90%;
+                max-width: 400px;
+            }
+            .team-member {
+                width: 80%; /* Adjust width for better stacking */
+                max-width: 300px;
+            }
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+            .cta-section p {
+                font-size: 1.1rem;
+            }
+            .award-card {
+                margin-bottom: 20px; /* Add space between stacked award cards */
+            }
+        }
+
+        @media (max-width: 576px) {
+            .about-header-content {
+                padding: 50px 15px;
+            }
+            .about-header-content h1 {
+                font-size: 2rem;
+            }
+            .feature {
+                padding: 25px 15px;
+            }
+            .feature i {
+                font-size: 3rem;
+            }
+            .feature h3 {
+                font-size: 1.5rem;
+            }
+            .content-section {
+                padding: 40px 15px;
+                margin-bottom: 30px;
+            }
+            .content-section h2 {
+                font-size: 1.8rem;
+            }
+            .mission-vision-box h3 {
+                font-size: 1.5rem;
+            }
+            .team-member {
+                width: 100%;
+            }
+            .cta-section {
+                padding: 40px 15px;
+            }
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+            .cta-section .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar-spacer"></div>
+
+    {% include 'User/nav.html' %}
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="about-header-content">
+        <h1>About Mecca Record:  <br> Your Sound, Amplified.</h1>
+        <p style="font-size: 1.3rem; color: #555; max-width: 800px; margin: 0 auto 50px;">
+            At Mecca Records, we are more than just a music company. We are a sanctuary for sound,
+            a stage for dreams, and a community for music lovers.
+        </p>
+        <div class="about-header-features">
+            <div class="feature">
+                <i class="fas fa-music"></i>
+                <h3>Discover Music</h3>
+                <p>Explore a diverse catalog of new and classic tracks from emerging and established artists across all genres.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-ticket-alt"></i>
+                <h3>Live Events</h3>
+                <p>Secure your spot at exclusive live concerts, electrifying festivals, and intimate music showcases near you.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-shopping-bag"></i>
+                <h3>Exclusive Merchandise</h3>
+                <p>Shop for official band merchandise, high-fidelity vinyl records, and unique music gear to express your passion.</p>
+            </div>
+        </div>
     </div>
 
-    <!-- Our mission -->
-    <div class="row animate__animated animate__backInLeft">
-      <div class="col-12 text-center bg-light mt-3">
-        <h1 class="text-primary">OUR MISSION!</h1>
-        <h3 class="px-md-5">AT DIRAN SOLFA,Our mission is to provide a platform <br> for music enthusiasts expecially instrumentalists to access and share <br> SOLFA notations, promoting a musical community. </h3>
-      </div>
+    <div class="container py-5">
+        <div class="content-section">
+            <h2>Our Story: A Legacy of Sound</h2>
+            <p>Mecca Records was founded in [Year, e.g., 2010] by MECCA RECORDS with a simple yet profound vision: to create a hub where music thrives and artists find their voice. What began as a small independent label and a passion for sound quickly grew into a comprehensive platform dedicated to every facet of the music experience.</p>
+            <p>From our humble beginnings, curating local talent and pressing limited edition vinyl, we've expanded our reach to encompass live event promotion, artist management, and a vibrant online store offering exclusive merchandise. We've weathered industry shifts by staying true to our core belief: that great music, authentically delivered, will always find its audience.</p>
+            <p>Today, Mecca Records stands as a testament to the power of passion, community, and the universal language of music. We are proud of our journey and excited for the future as we continue to evolve alongside the artists and fans who make it all possible.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Our Mission & Vision</h2>
+            <div class="mission-vision-section">
+                <div class="mission-vision-box mission">
+                    <h3>Our Mission</h3>
+                    <p>To empower artists by providing innovative platforms for creation, distribution, and connection, and to enrich the lives of music lovers by offering diverse, high-quality music, memorable live experiences, and unique merchandise.</p>
+                </div>
+                <div class="mission-vision-box vision">
+                    <h3>Our Vision</h3>
+                    <p>To be the premier destination for music enthusiasts and artists alike, fostering a global community where creativity knows no bounds and the magic of sound is celebrated in every form.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Our Core Values</h2>
+            <p>These values are the heartbeat of Mecca Records, guiding every decision and interaction:</p>
+            <ul>
+                <li><strong>Passion for Music:</strong> We live and breathe music, driven by an unwavering love for its power to inspire and unite.</li>
+                <li><strong>Artist Empowerment:</strong> We are committed to supporting artists, providing them with the tools, resources, and respect they need to flourish.</li>
+                <li><strong>Community & Connection:</strong> We foster a welcoming environment where fans and artists can connect, share, and experience music together.</li>
+                <li><strong>Innovation & Adaptability:</strong> We embrace new technologies and evolving trends to deliver cutting-edge music experiences.</li>
+                <li><strong>Integrity & Authenticity:</strong> We operate with transparency, honesty, and a genuine commitment to the art form and our audience.</li>
+            </ul>
+        </div>
+
+        <div class="content-section team-section">
+            <h2>Meet the Team</h2>
+            <p>Behind every beat, every show, and every product is a dedicated team of music enthusiasts. Get to know some of the people who make Mecca Records tick:</p>
+            <div class="team-grid">
+                {% for team_member in team_members %}
+                    <div class="team-member">
+                        <img src="{{ url_for('static', filename='images/' + team_member.image) }}" alt="{{ team_member.name }}">
+                        <h4>{{ team_member.name }}</h4>
+                        <p class="role">{{ team_member.position }}</p>
+                        <p class="bio">{{ team_member.bio }}</p> {# Assuming 'bio' is part of your team_member object #}
+                    </div>
+                {% else %}
+                    <div class="team-member">
+                        <img src="{{ url_for('static', filename='images/placeholder_team_1.jpg') }}" alt="Alex Doe">
+                        <h4>Alex Doe</h4>
+                        <p class="role">Founder & CEO</p>
+                        <p class="bio">A visionary leader with over 20 years in the music industry, Alex established Mecca Records to create a more artist-centric ecosystem. Their passion for indie rock is infectious.</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="{{ url_for('static', filename='images/placeholder_team_2.jpg') }}" alt="Jamie Lee">
+                        <h4>Jamie Lee</h4>
+                        <p class="role">Head of Marketing</p>
+                        <p class="bio">Jamie brings a fresh perspective to connecting artists with their fans. With a background in digital strategy, they ensure Mecca Records' message resonates globally.</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="{{ url_for('static', filename='images/placeholder_team_3.jpg') }}" alt="Chris Green">
+                        <h4>Chris Green</h4>
+                        <p class="role">A&R Manager</p>
+                        <p class="bio">With an ear for undiscovered talent, Chris is responsible for bringing the freshest sounds to Mecca Records. Their expertise spans across various genres.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>What Our Artists Say</h2>
+            <div class="row g-4"> <div class="col-md-6">
+                    <blockquote class="blockquote">
+                        <p>"Mecca Records has been an incredible partner for me. They've helped me reach a wider audience and supported me every step of the way."</p>
+                        <footer class="blockquote-footer"><strong>Maya Angelou</strong>, <cite title="Source Title">Rising Star</cite></footer>
+                    </blockquote>
+                </div>
+                <div class="col-md-6">
+                    <blockquote class="blockquote">
+                        <p>"I love working with Mecca Records. They're passionate about music and dedicated to helping artists succeed."</p>
+                        <footer class="blockquote-footer"><strong>John Legend Jr.</strong>, <cite title="Source Title">Established Artist</cite></footer>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section awards-section">
+            <h2>Awards and Recognition</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="award-card">
+                        <i class="fas fa-trophy fa-3x award-icon"></i>
+                        <h3>Best Record Label of the Year (2022)</h3>
+                        <p>Recognized for our outstanding contributions to the music industry.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="award-card">
+                        <i class="fas fa-newspaper fa-3x award-icon"></i>
+                        <h3>Featured in Top Music Industry Magazines</h3>
+                        <p>Our work has been featured in some of the most prestigious music industry publications.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="award-card">
+                        <i class="fas fa-music fa-3x award-icon"></i>
+                        <h3>Partnered with Major Music Festivals</h3>
+                        <p>We've partnered with some of the biggest music festivals in the world to bring our artists to a wider audience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+
+        <div class="cta-section">
+            <h2>Ready to Dive into the World of Music?</h2>
+            <p>Whether you're an artist looking for a platform or a fan seeking your next favorite tune, Mecca Records is here for you.</p>
+            <a href="{{ url_for('index') }}" class="btn btn-light"><i class="fas fa-compact-disc me-2"></i> Explore Our Collection</a>
+          
+        </div>
     </div>
 
-    <!--Our Vision -->
-    <div class="row mb-5">
-      <div class="col-12 text-center mt-3">
-        <h1 class="text-primary">OUR VISION!</h1>
-        <h3 class="px-md-5">Our vision is to become the leading digital platform for Solfa notations. <br> Providing unparalleled access to SOLFA notations to music enthusiasts, <br> and access to music educators. </h3>
-      </div>
-    </div>
+    {% include 'User/footer.html' %}
 
-    <!-- Brief Introduction of DIRAN SOLFA -->
-    <div class="row m-md-5">
-      <h1 class="text-center bg-primary text-light">DIRAN SOLFA</h1>
-      <div class="col-lg-8 col-md-12 text-center mt-3">
-        <h3>I am the CEO of <span class="text-primary">DIRAN SOLFA.</span> As i delved deeper into musical instruments,i discovered the beauty of solfa notations. <h3 class="mt-3">However,I soon realised that accessing these notations was a challenge. </h3>
-        <h3 class="mt-3"> This inspired me to create <span class="text-primary">DIRAN SOLFA </span>, <br>a platform that would make Solfa notations accessible to everyone </h3>
-        <a href="{{url_for('index')}}"><button class="btn btn-primary pacifico-regular">DIRAN SOLFA</button></a>
-      </div>
-      <div class="col-lg-4 col-md-12 animate__animated animate__backInRight">
-        <img src="/static/images/myface.png" class="img-fluid w-100 h-auto" alt="">
-      </div>
-    </div>
-
-    <!-- Introduction of prof. music scorers -->
-    <div class="row bg-light ms-md-2 " style="min-height:200px">
-      <div class="col-lg-6 col-md-12 mt-5">
-        <h1>Can't find the <span class="text-primary">SOLFA </span><br> notation you're looking for?</h1>
-        <h4>Contact any professional scorer</h4>
-        <form action="{{url_for('scorers')}}">
-          <button class="btn btn-primary mb-md-3">Contact Any!</button>
-        </form>
-      </div>
-      <div class="col-lg-6 col-md-12 mt-5">
-        <img src="/static/images/prof.jpg" class="img-fluid w-100 h-auto" alt="">
-      </div>
-    </div>
-  </div>
-{% endblock content %}
-
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

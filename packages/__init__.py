@@ -16,4 +16,4 @@ def create_app():
     return app
 
 app=create_app()
-from packages import user_forms,user_route,admin_route,json_route
+from packages import user_forms,user_route,admin_route

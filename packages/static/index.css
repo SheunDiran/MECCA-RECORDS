@@ -1,6 +1,8 @@
-body{
-    min-height:1500px;
-}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
 
   .nav{
     position:sticky;
@@ -16,7 +18,7 @@ body{
     min-height: 200px;
     width:100%
   }
-   .over{background-image: url('/static/images/music_background.avif');
+   .over{background-image: url('/static/images/mecca.jpg');
     height:500px;
     background-size:cover;
   }
